@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.6 (2026-12-02)
+
+- Split the generated references into smaller files so the directory's policy review can read all of them, and list the author as meterapp.co. Tools, skills and sign-in did not change.
+
 ## 2.0.5 (2026-11-11)
 
 Released alongside the Drivers & Fleets settings update.

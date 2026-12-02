@@ -30,16 +30,16 @@ Generated from the `@meterapp/meter-sdk` catalog (server version 2.0.1); do not 
 | [`search_places`](tools/part-1.md#search_places) | rider | no | PlaceSearch |
 | [`estimate_ride`](tools/part-1.md#estimate_ride) | rider | no | RideEstimate |
 | [`request_ride`](tools/part-1.md#request_ride) | rider | yes (saved proposal + confirmation) | RideRequestWrite |
-| [`get_ride_status`](tools/part-1.md#get_ride_status) | rider | no | RideStatus |
-| [`change_ride`](tools/part-1.md#change_ride) | rider | yes (saved proposal + confirmation) | RideChangeWrite |
-| [`update_ride_details`](tools/part-1.md#update_ride_details) | rider | yes (saved proposal + confirmation) | RideDetailsWrite |
-| [`respond_to_quote`](tools/part-1.md#respond_to_quote) | rider | yes (saved proposal + confirmation) | QuoteResponseWrite |
-| [`get_rating_prompt`](tools/part-1.md#get_rating_prompt) | rider | no | RatingPrompt |
-| [`rate_ride`](tools/part-1.md#rate_ride) | rider | yes (saved proposal + confirmation) | RideRatingWrite |
-| [`report_ride_issue`](tools/part-1.md#report_ride_issue) | rider | yes (saved proposal + confirmation) | RideIssueReportWrite |
-| [`list_quotes`](tools/part-1.md#list_quotes) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | QuotePage |
-| [`get_quote`](tools/part-1.md#get_quote) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | QuoteDetail |
-| [`get_action_link`](tools/part-1.md#get_action_link) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | ActionLink |
-| [`get_meter_pay_status`](tools/part-1.md#get_meter_pay_status) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | MeterPayStatus |
+| [`get_ride_status`](tools/part-2.md#get_ride_status) | rider | no | RideStatus |
+| [`change_ride`](tools/part-2.md#change_ride) | rider | yes (saved proposal + confirmation) | RideChangeWrite |
+| [`update_ride_details`](tools/part-2.md#update_ride_details) | rider | yes (saved proposal + confirmation) | RideDetailsWrite |
+| [`respond_to_quote`](tools/part-2.md#respond_to_quote) | rider | yes (saved proposal + confirmation) | QuoteResponseWrite |
+| [`get_rating_prompt`](tools/part-2.md#get_rating_prompt) | rider | no | RatingPrompt |
+| [`rate_ride`](tools/part-2.md#rate_ride) | rider | yes (saved proposal + confirmation) | RideRatingWrite |
+| [`report_ride_issue`](tools/part-2.md#report_ride_issue) | rider | yes (saved proposal + confirmation) | RideIssueReportWrite |
+| [`list_quotes`](tools/part-2.md#list_quotes) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | QuotePage |
+| [`get_quote`](tools/part-2.md#get_quote) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | QuoteDetail |
+| [`get_action_link`](tools/part-2.md#get_action_link) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | ActionLink |
+| [`get_meter_pay_status`](tools/part-2.md#get_meter_pay_status) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | MeterPayStatus |
 
 Personas: `solo_driver` = driver using Meter independently; `fleet_driver` = driver belonging to a fleet; `fleet_admin` = administrator of a fleet; `fleet_owner` = owner of a fleet; `rider` = person booking rides.

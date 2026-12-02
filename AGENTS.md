@@ -61,10 +61,17 @@ LICENSE, CHANGELOG, icon and references, and links nothing outside itself.
 - **Generated references are not edited by hand.** `references/tools.md` and
   `references/data-model.md` and their linked `tools/part-*.md` and `data-model/part-*.md` files come from `pnpm run agent-docs:generate` in the
   source repository's `backend/`; a test there fails when they are stale.
-- **Keep reference files below 200 KB.** Anthropic held v1.4.0 because its
-  validator could not inspect the 367 KB data-model file (2026-10-27). The
-  generator keeps complete DTO sections in smaller linked parts; the plugin
-  validator checks the size budget before publication.
+- **Keep reference files below 32 KB.** Anthropic held v1.4.0 because its
+  validator could not inspect the 367 KB data-model file (2026-10-27), and held
+  v2.0.5 for "Files the policy review couldn't cover" with 117-131 KB parts
+  (2026-11-17). The generator keeps complete DTO sections in linked parts of at
+  most 32 KB (`PLUGIN_REFERENCE_MAX_BYTES`); the plugin validator checks the
+  budget before publication. The submit flow's Validate does not show this
+  hold; it appears only after a real submission.
+- **The author is `meterapp.co`.** The directory refuses an author name of
+  "Meter", "MeterApp" or "Meter App LLC" as confusable with the "Claude Meter"
+  listing (generic prefixes and suffixes are ignored). Every manifest and the
+  marketplace owner use `meterapp.co`, which passes.
 - **Product facts do not drift.** Tool names, roles and argument names come from
   the generated references; a skill that quotes them must match. The combined
   `/api/mcp` server was removed and now answers 410. Every published link uses
