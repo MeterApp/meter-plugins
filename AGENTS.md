@@ -59,19 +59,22 @@ LICENSE, CHANGELOG, icon and references, and links nothing outside itself.
   update command use it; the validator fails otherwise, except in
   a `CHANGELOG.md`, whose migration notes give commands with the old names.
 - **Generated references are not edited by hand.** `references/tools.md` and
-  `references/data-model.md` and their linked `tools/part-*.md` and `data-model/part-*.md` files come from `pnpm run agent-docs:generate` in the
+  `references/data-model.md` and the linked `tools/part-*.md` files come from `pnpm run agent-docs:generate` in the
   source repository's `backend/`; a test there fails when they are stale.
-- **Keep reference files below 32 KB.** Anthropic held v1.4.0 because its
-  validator could not inspect the 367 KB data-model file (2026-10-27), and held
-  v2.0.5 for "Files the policy review couldn't cover" with 117-131 KB parts
-  (2026-11-17). The generator keeps complete DTO sections in linked parts of at
-  most 32 KB (`PLUGIN_REFERENCE_MAX_BYTES`); the plugin validator checks the
-  budget before publication. The submit flow's Validate does not show this
-  hold; it appears only after a real submission.
+- **Keep each plugin under 450 KiB of text, each reference file below 32 KB.**
+  The directory reviews at most 500 KiB of text per plugin (images aside) from
+  an organization that isn't Verified, and its Validate blocks a new plugin
+  above that. It held v1.4.0 for a 367 KB data-model file (2026-10-27) and
+  v2.0.5, with ~820 KB of text in 117-131 KB parts, for "Files the policy
+  review couldn't cover" (2026-11-17). So `data-model.md` names each result
+  object and leaves its field tables to `explain_data` and `llms-full.txt`,
+  and the tools reference is split into parts of at most 32 KB
+  (`PLUGIN_REFERENCE_MAX_BYTES`). The plugin validator checks both budgets
+  before publication.
 - **The author is `meterapp.co`.** The directory refuses an author name of
-  "Meter", "MeterApp" or "Meter App LLC" as confusable with the "Claude Meter"
-  listing (generic prefixes and suffixes are ignored). Every manifest and the
-  marketplace owner use `meterapp.co`, which passes.
+  "Meter", "MeterApp", "Meter App" or "Meter App LLC" as confusable with the
+  "Claude Meter" listing (generic prefixes and suffixes are ignored). Every
+  manifest and the marketplace owner use `meterapp.co`, which passes.
 - **Product facts do not drift.** Tool names, roles and argument names come from
   the generated references; a skill that quotes them must match. The combined
   `/api/mcp` server was removed and now answers 410. Every published link uses

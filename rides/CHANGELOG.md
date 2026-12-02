@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.7 (2026-12-02)
+
+- `references/data-model.md` now names each object a tool returns and points to `explain_data` and https://www.meterapp.co/llms-full.txt for its fields, which keeps the plugin within the directory's size limit. Tools, skills and sign-in did not change.
+
 ## 2.0.6 (2026-12-02)
 
 - Split the generated references into smaller files so the directory's policy review can read all of them, and list the author as meterapp.co. Tools, skills and sign-in did not change.
