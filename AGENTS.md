@@ -49,6 +49,9 @@ LICENSE, CHANGELOG, icon and references, and links nothing outside itself.
   `/terms` redirects to `/privacy`, which carries the terms of use, so both
   name `/privacy`. Confirm a new URL resolves before using it. OpenAI's
   form caps `displayName` and `shortDescription` at 30 characters.
+- **The Claude manifests' `author.name` is `meterapp.co`.** The directory
+  refuses an author name that differs from another listing's only by a generic
+  word: "Meter" and "Meter App" both match "Claude Meter" (2026-12-02).
 - **Keep those three Claude manifest fields.** The directory warns that it does
   not recognize them and says no action is needed; they feed the listing. Do
   not remove them to clear the warning.
