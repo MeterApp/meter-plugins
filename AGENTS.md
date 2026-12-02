@@ -49,9 +49,6 @@ LICENSE, CHANGELOG, icon and references, and links nothing outside itself.
   `/terms` redirects to `/privacy`, which carries the terms of use, so both
   name `/privacy`. Confirm a new URL resolves before using it. OpenAI's
   form caps `displayName` and `shortDescription` at 30 characters.
-- **The Claude manifests' `author.name` is `meterapp.co`.** The directory
-  refuses an author name that differs from another listing's only by a generic
-  word: "Meter" and "Meter App" both match "Claude Meter" (2026-12-02).
 - **Keep those three Claude manifest fields.** The directory warns that it does
   not recognize them and says no action is needed; they feed the listing. Do
   not remove them to clear the warning.
@@ -64,13 +61,20 @@ LICENSE, CHANGELOG, icon and references, and links nothing outside itself.
 - **Generated references are not edited by hand.** `references/tools.md` and
   `references/data-model.md` and the linked `tools/part-*.md` files come from `pnpm run agent-docs:generate` in the
   source repository's `backend/`; a test there fails when they are stale.
-- **Keep each plugin under 450 KiB of text, each file below 200 KB.** The
-  directory reviews at most 500 KiB of text per plugin (images aside) from an
-  organization that isn't Verified: it held 2.0.5 of Meter for Drivers & Fleets
-  at 820 KB (DP_TAG_FILES_GAP, 2026-11-17) and refuses new submissions above
-  it. So `data-model.md` names each result object and leaves the field tables
-  to `explain_data` and `llms-full.txt`. It held v1.4.0 for a 367 KB file
-  (2026-10-27). The plugin validator checks both budgets before publication.
+- **Keep each plugin under 450 KiB of text, each reference file below 32 KB.**
+  The directory reviews at most 500 KiB of text per plugin (images aside) from
+  an organization that isn't Verified, and its Validate blocks a new plugin
+  above that. It held v1.4.0 for a 367 KB data-model file (2026-10-27) and
+  v2.0.5, with ~820 KB of text in 117-131 KB parts, for "Files the policy
+  review couldn't cover" (2026-11-17). So `data-model.md` names each result
+  object and leaves its field tables to `explain_data` and `llms-full.txt`,
+  and the tools reference is split into parts of at most 32 KB
+  (`PLUGIN_REFERENCE_MAX_BYTES`). The plugin validator checks both budgets
+  before publication.
+- **The author is `meterapp.co`.** The directory refuses an author name of
+  "Meter", "MeterApp", "Meter App" or "Meter App LLC" as confusable with the
+  "Claude Meter" listing (generic prefixes and suffixes are ignored). Every
+  manifest and the marketplace owner use `meterapp.co`, which passes.
 - **Product facts do not drift.** Tool names, roles and argument names come from
   the generated references; a skill that quotes them must match. The combined
   `/api/mcp` server was removed and now answers 410. Every published link uses

@@ -2,7 +2,7 @@
   "$schema": "https://code.claude.com/schemas/marketplace.json",
   "name": "meterapp-meter",
   "owner": {
-    "name": "Meter",
+    "name": "meterapp.co",
     "email": "jonathan@welcome.meterapp.co",
     "url": "https://www.meterapp.co"
   },

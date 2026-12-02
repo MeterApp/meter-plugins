@@ -2,7 +2,7 @@
 
 ## 2.0.6 (2026-12-02)
 
-`references/data-model.md` now names each object a tool returns and points to `explain_data` and https://www.meterapp.co/llms-full.txt for its fields, so the plugin stays within the size the Claude plugin directory reviews. The Claude listing names its author `meterapp.co`. Tools, skills and sign-in did not change.
+- `references/data-model.md` now names each object a tool returns and points to `explain_data` and https://www.meterapp.co/llms-full.txt for its fields, and the tools reference is split into smaller files, so the directory's policy review can read the whole plugin. The author is listed as meterapp.co. Tools, skills and sign-in did not change.
 
 ## 2.0.5 (2026-11-11)
 
