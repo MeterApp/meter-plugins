@@ -59,12 +59,15 @@ LICENSE, CHANGELOG, icon and references, and links nothing outside itself.
   update command use it; the validator fails otherwise, except in
   a `CHANGELOG.md`, whose migration notes give commands with the old names.
 - **Generated references are not edited by hand.** `references/tools.md` and
-  `references/data-model.md` and their linked `tools/part-*.md` and `data-model/part-*.md` files come from `pnpm run agent-docs:generate` in the
+  `references/data-model.md` and the linked `tools/part-*.md` files come from `pnpm run agent-docs:generate` in the
   source repository's `backend/`; a test there fails when they are stale.
-- **Keep reference files below 200 KB.** Anthropic held v1.4.0 because its
-  validator could not inspect the 367 KB data-model file (2026-10-27). The
-  generator keeps complete DTO sections in smaller linked parts; the plugin
-  validator checks the size budget before publication.
+- **Keep each plugin under 450 KiB of text, each file below 200 KB.** The
+  directory reviews at most 500 KiB of text per plugin (images aside) from an
+  organization that isn't Verified: it held 2.0.5 of Meter for Drivers & Fleets
+  at 820 KB (DP_TAG_FILES_GAP, 2026-11-17) and refuses new submissions above
+  it. So `data-model.md` names each result object and leaves the field tables
+  to `explain_data` and `llms-full.txt`. It held v1.4.0 for a 367 KB file
+  (2026-10-27). The plugin validator checks both budgets before publication.
 - **Product facts do not drift.** Tool names, roles and argument names come from
   the generated references; a skill that quotes them must match. The combined
   `/api/mcp` server was removed and now answers 410. Every published link uses

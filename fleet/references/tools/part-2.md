@@ -2,6 +2,21 @@
 
 Generated from the `@meterapp/meter-sdk` catalog and DTO schemas; do not edit by hand. See the [reference index](../tools.md) for all definitions.
 
+## get_booking
+
+**Get one booking** · personas: `solo_driver, fleet_driver, fleet_admin, fleet_owner, rider` · read-only · returns `Booking`
+
+Fetch one booking by id with the same fields as list_bookings plus notes, flight number, cancellation reason and the linked trip id once completed. Allowed for owners/admins and members of the fleet, the assigned driver, and the rider who booked it; anyone else gets not-found. Rider contact details appear only for fleet owners/admins, the assigned driver, and the rider themselves. Use list_bookings to discover ids.
+
+| Argument | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `booking_id` | string (uuid) | yes |  | Booking id from list_bookings. |
+
+Example:
+
+```json
+{"name":"get_booking","arguments":{"booking_id":"33333333-3333-4333-8333-333333333333"}}
+```
 ## get_booking_audit_log
 
 **Get booking timeline** · personas: `solo_driver, fleet_driver, fleet_admin, fleet_owner, rider` · read-only · returns `BookingAuditLog`
@@ -102,25 +117,6 @@ Example:
 
 ```json
 {"name":"update_booking","arguments":{"booking_id":"33333333-3333-4333-8333-333333333333","rider_id":"55555555-5555-4555-8555-555555555555","dry_run":true}}
-```
-## cancel_booking
-
-**Cancel a booking** · personas: `fleet_owner, fleet_admin, fleet_driver, solo_driver, rider` · writes (preview with `dry_run: true`, then confirm `proposal_id`) · returns `BookingCancellationWrite`
-
-Cancel an existing booking as its current administrator, assigned driver, solo owner or rider. Preview with dry_run: true and show the scheduled time, cancellation fee and currency. Apply only the saved proposal with identical arguments; changed terms refuse the write. The booking cancellation commits atomically; financial settlement is pending and may need manual handoff after an ambiguous attempt. Never claim a charge, refund or provider cancellation succeeded from this result. In-progress/support-review cancellations use the native support flow.
-
-| Argument | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `booking_id` | string (uuid) | yes |  | Booking to cancel. |
-| `cancellation_reason` | "rider_no_show" \| "vehicle_issue" \| "safety" \| "payment_dispute" \| "address_unreachable" \| "rider_request" \| "driver_other" \| "admin_other" \| null | no | `null` | Native cancellation reason; driver/admin other requires notes. |
-| `cancellation_notes` | string \| null | no | `null` | Optional bounded cancellation notes. |
-| `dry_run` | boolean | no | `false` | When true, validate and authorize the request and return the would-be changes without writing anything. Always preview before confirming; calls without a saved preview write nothing. |
-| `proposal_id` | string (uuid) | no |  | Saved proposal to confirm. Repeat the original intended arguments unchanged after showing the human all changes. |
-
-Example:
-
-```json
-{"name":"cancel_booking","arguments":{"booking_id":"33333333-3333-4333-8333-333333333333","dry_run":true}}
 ```
 ## send_payment_reminder
 
@@ -237,41 +233,6 @@ Example:
 ```json
 {"name":"record_booking_progress","arguments":{"booking_id":"33333333-3333-4333-8333-333333333333","dry_run":true,"step":"arrived_at_pickup"}}
 ```
-## complete_booking
-
-**Complete a booking** · personas: `fleet_owner, fleet_admin, fleet_driver, solo_driver` · writes (preview with `dry_run: true`, then confirm `proposal_id`) · returns `BookingLifecycleWrite`
-
-Finish a confirmed or in-progress booking without a recorded route, as the web console's Complete does: the trip is created at the booked fare and the rider's card is charged or the held payment captured (a pay-after-trip booking is left to collect). Fleet owners/admins complete any assigned booking; the assigned driver or solo owner completes their own (after picked_up when the trip recorded its steps). Preview with dry_run: true and show the fare and payment note, then confirm the saved proposal_id with identical arguments. Use the driver app instead to bill the metered route.
-
-| Argument | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `booking_id` | string (uuid) | yes |  | Booking from list_bookings or get_booking. |
-| `dry_run` | boolean | no | `false` | When true, validate and authorize the request and return the would-be changes without writing anything. Always preview before confirming; calls without a saved preview write nothing. |
-| `proposal_id` | string (uuid) | no |  | Saved proposal to confirm. Repeat the original intended arguments unchanged after showing the human all changes. |
-
-Example:
-
-```json
-{"name":"complete_booking","arguments":{"booking_id":"33333333-3333-4333-8333-333333333333","dry_run":true}}
-```
-## report_booking_no_show
-
-**Report a rider no-show** · personas: `fleet_owner, fleet_admin, fleet_driver, solo_driver` · writes (preview with `dry_run: true`, then confirm `proposal_id`) · returns `BookingLifecycleWrite`
-
-Cancel a started booking because the rider did not come out, as the driver app's No-show does. Only after the driver arrived at the pickup and waited out the fleet's no-show wait; only the assigned driver, the solo booking owner or a fleet owner/admin. The fleet's no-show fee is charged to the rider when its policy has one. Preview with dry_run: true and show the fee, then confirm the saved proposal_id with identical arguments.
-
-| Argument | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `booking_id` | string (uuid) | yes |  | Booking from list_bookings or get_booking. |
-| `notes` | string | no |  | Optional note for the fleet, e.g. how long the driver waited. |
-| `dry_run` | boolean | no | `false` | When true, validate and authorize the request and return the would-be changes without writing anything. Always preview before confirming; calls without a saved preview write nothing. |
-| `proposal_id` | string (uuid) | no |  | Saved proposal to confirm. Repeat the original intended arguments unchanged after showing the human all changes. |
-
-Example:
-
-```json
-{"name":"report_booking_no_show","arguments":{"booking_id":"33333333-3333-4333-8333-333333333333","dry_run":true}}
-```
 ## change_booking_pickup_time
 
 **Change a booking's pickup time** · personas: `fleet_owner, fleet_admin, fleet_driver, solo_driver` · writes (preview with `dry_run: true`, then confirm `proposal_id`) · returns `BookingLifecycleWrite`
@@ -359,7 +320,7 @@ Example:
 
 **Book a ride for a customer** · personas: `fleet_owner, fleet_admin` · writes (preview with `dry_run: true`, then confirm `proposal_id`) · returns `OperatorBookingWrite`
 
-Create a fleet booking on behalf of a customer, as the console's Create booking flow does: pickup, drop-off, stops, pickup time (or ASAP), ride option, passengers, driver notes, flight number, and optionally a driver to assign. The customer is an existing rider_id or a phone/email (a new phone number creates the customer). Call with dry_run: true first and show the human the quoted fare, route, time, customer and how the customer is told (SMS/email confirmation with a tracking link); then repeat the same arguments with proposal_id. Payment: nothing is charged at booking, the customer pays the driver after the ride (cash, card in person or invoice). For upfront payment through a Meter link, a custom price, or a solo driver's own booking, use create_quote, then price_quote / send_quote / book_quote. Fleet owners/admins only. Cancel with cancel_booking.
+Create a fleet booking on behalf of a customer, as the console's Create booking flow does: pickup, drop-off, stops, pickup time (or ASAP), ride option, passengers, driver notes, flight number, and optionally a driver to assign. The customer is an existing rider_id or a phone/email (a new phone number creates the customer). Call with dry_run: true first and show the human the quoted fare, route, time, customer and how the customer is told (SMS/email confirmation with a tracking link); then repeat the same arguments with proposal_id. Payment: nothing is charged at booking, the customer pays the driver after the ride (cash, card in person or invoice). For upfront payment through a Meter link, a custom price, or a solo driver's own booking, use create_quote, then price_quote / send_quote / book_quote. Fleet owners/admins only. Cancel through the Meter booking console.
 
 | Argument | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -467,7 +428,7 @@ Example:
 
 **Request a trip void** · personas: `fleet_owner, fleet_admin, fleet_driver` · writes (preview with `dry_run: true`, then confirm `proposal_id`) · returns `TripVoidRequestWrite`
 
-Ask the fleet to void a trip (wrong fare, duplicate, cash entry error, dispute), as Request void in the app and console does. The trip's driver or a fleet owner/admin; an owner/admin then approves or rejects it with review_trip_void. A trip with a pending request returns that request. Preview with dry_run: true, then confirm the saved proposal_id with identical arguments. Nothing is refunded until the request is approved.
+Ask the fleet to void a trip (wrong fare, duplicate, cash entry error, dispute), as Request void in the app and console does. The trip's driver or a fleet owner/admin; an owner/admin then approves or rejects it in the Meter console. A trip with a pending request returns that request. Preview with dry_run: true, then confirm the saved proposal_id with identical arguments. Nothing is refunded until the request is approved.
 
 | Argument | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -481,26 +442,6 @@ Example:
 
 ```json
 {"name":"request_trip_void","arguments":{"trip_id":"22222222-2222-4222-8222-222222222222","reason":"Duplicate of the trip recorded a minute earlier.","reason_code":"duplicate_trip","dry_run":true}}
-```
-## review_trip_void
-
-**Approve or reject a trip void** · personas: `fleet_owner, fleet_admin` · writes (preview with `dry_run: true`, then confirm `proposal_id`) · returns `TripVoidRequestWrite`
-
-Decide a trip's pending void request. Fleet owners/admins only. approve voids the trip and refunds the rider when it was paid by card; reject keeps the trip. Preview with dry_run: true, show the request's reason and, when approving a paid card trip, that a refund will be issued, then confirm the saved proposal_id with identical arguments.
-
-| Argument | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `trip_id` | string (uuid) | yes |  | Trip id from list_trips or get_trip. |
-| `decision` | "approve" \| "reject" | yes |  | approve: void the trip (a paid card trip is refunded). reject: the trip stands. |
-| `review_note` | string | no |  | Note recorded with the decision. |
-| `reason_code` | "verified_driver_request" \| "verified_cash_entry_error" \| "verified_fare_error" \| "verified_duplicate_trip" \| "customer_service_recovery" \| "other" \| "valid_trip" \| "insufficient_evidence" \| "already_settled" \| "policy_not_met" | no |  | Category for the audit log. approve: verified_driver_request, verified_cash_entry_error, verified_fare_error, verified_duplicate_trip, customer_service_recovery, other. reject: valid_trip, insufficient_evidence, already_settled, policy_not_met, other. |
-| `dry_run` | boolean | no | `false` | When true, validate and authorize the request and return the would-be changes without writing anything. Always preview before confirming; calls without a saved preview write nothing. |
-| `proposal_id` | string (uuid) | no |  | Saved proposal to confirm. Repeat the original intended arguments unchanged after showing the human all changes. |
-
-Example:
-
-```json
-{"name":"review_trip_void","arguments":{"trip_id":"22222222-2222-4222-8222-222222222222","decision":"approve","reason_code":"verified_duplicate_trip","dry_run":true}}
 ```
 ## update_trip_note
 
@@ -1210,7 +1151,7 @@ Example:
 
 **Connect a fleet website domain** · personas: `fleet_admin, fleet_owner` · writes (preview with `dry_run: true`, then confirm `proposal_id`) · returns `FleetSiteDomainWrite`
 
-Connect an existing domain to the fleet booking website. Preview with dry_run: true, then apply the saved proposal. Returns DNS records to add at the user's provider. Use the Meter website settings link to buy or renew a domain.
+Attach an existing hostname the fleet controls to its Meter booking website. Fleet owners and admins can preview with dry_run: true and confirm the saved proposal. The result includes DNS records the fleet must add at its domain provider. The tool preserves any different existing connection and the new hostname serves the site only after verification.
 
 | Argument | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |

@@ -763,7 +763,7 @@ Example:
 
 **Update fleet settings** · personas: `fleet_admin, fleet_owner` · writes (preview with `dry_run: true`, then confirm `proposal_id`) · returns `FleetSettingsWrite`
 
-Change a fleet's public and operational settings: name, description, contact/WhatsApp/dispatch phones, website, city, country, region, currency, timezone, brand colors, app icon, whether riders see driver locations, whether drivers may use custom fares, and out-of-zone pickup/drop-off rules. Owners and admins only, also while the fleet is still completing setup; drivers get a permission error, and a fleet whose billing has lapsed returns fleet_not_operational. Send only the fields to change. Preview with dry_run: true, then confirm with the saved proposal_id and identical arguments. Not for fares, booking policy, zones, the join code, payouts, billing or the booking page; choose their individual tools from tools/list.
+Update the fleet profile and public contact details, including its display name, description, phone numbers, website link, city, country, region, currency, time zone, brand colors, or a previously generated icon. You can also set rider visibility of driver locations, permission to use custom fares, and out-of-zone pickup and drop-off rules. Owners and admins only. Send the fields you intend to change. Preview with dry_run: true, then confirm using the saved proposal_id and the same settings.
 
 | Argument | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -783,6 +783,10 @@ Change a fleet's public and operational settings: name, description, contact/Wha
 | `timezone` | string | no |  | IANA timezone, e.g. "America/Chicago". |
 | `primary_color` | string \| null | no |  | Brand primary color as #RRGGBB. Use null to clear. |
 | `secondary_color` | string \| null | no |  | Brand secondary color as #RRGGBB. Use null to clear. |
+| `show_driver_locations` | boolean | no |  | Whether riders see live driver locations on the public booking page. |
+| `allow_fleet_custom_fares` | boolean | no |  | Whether drivers may run the meter with their own custom fares. |
+| `allow_outside_origin_pickup` | boolean | no |  | Whether riders may request pickups outside the service zones. |
+| `allow_outside_destination_dropoff` | boolean | no |  | Whether riders may request drop-offs outside the service zones. |
 | `icon_id` | string | no |  | generate_fleet_icons option to use as the app icon. |
 
 Example:
@@ -1087,6 +1091,9 @@ Create one fleet ride option with an existing default fare. Owners/admins, inclu
 | `capacity` | integer | yes |  | Passenger capacity, from 1 to 60. |
 | `type` | "POINT_TO_POINT" \| "TIME" \| "METERED" | yes |  | Point-to-point, hourly or metered booking type. |
 | `fare_id` | string (uuid) | yes |  | Default fare from list_fares/get_fare. Existing pricing is preserved. |
+| `service_class` | "standard" \| "xl" \| "premium" \| "premium_suv" \| "van" \| "accessible" \| "pet_friendly" \| "custom" | no |  | Ride option type. Omit to let Meter infer it from the name and capacity (custom when nothing matches). |
+| `luggage_capacity` | integer | no |  | Bags the option is sold with. |
+| `requirements` | object | no |  | Extra vehicle requirements beyond the type's own. |
 
 Example:
 
@@ -1765,19 +1772,4 @@ Example:
 
 ```json
 {"name":"list_bookings","arguments":{"fleet_id":"11111111-1111-4111-8111-111111111111","status":["pending","confirmed"],"after":"2026-09-11T00:00:00Z","sort":"asc"}}
-```
-## get_booking
-
-**Get one booking** · personas: `solo_driver, fleet_driver, fleet_admin, fleet_owner, rider` · read-only · returns `Booking`
-
-Fetch one booking by id with the same fields as list_bookings plus notes, flight number, cancellation reason and the linked trip id once completed. Allowed for owners/admins and members of the fleet, the assigned driver, and the rider who booked it; anyone else gets not-found. Rider contact details appear only for fleet owners/admins, the assigned driver, and the rider themselves. Use list_bookings to discover ids.
-
-| Argument | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `booking_id` | string (uuid) | yes |  | Booking id from list_bookings. |
-
-Example:
-
-```json
-{"name":"get_booking","arguments":{"booking_id":"33333333-3333-4333-8333-333333333333"}}
 ```

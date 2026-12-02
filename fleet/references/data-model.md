@@ -1,186 +1,187 @@
 # Meter data model (public DTOs)
 
-Generated from the `@meterapp/meter-sdk` DTO schemas; do not edit by hand. Every Meter for Drivers & Fleets tool result is validated against one of these objects before it leaves the server, so a field that is not listed here is never returned. Money is in minor currency units (`*_minor`), distances in meters, durations in seconds, timestamps ISO 8601. `Visible to` narrows a field to certain viewers; everyone else gets null or no field.
+Generated from the `@meterapp/meter-sdk` DTO schemas; do not edit by hand. Every Meter for Drivers & Fleets tool result is validated against one of these objects before it leaves the server, so a field its schema does not list is never returned. Money is in minor currency units (`*_minor`), distances in meters, durations in seconds, timestamps ISO 8601. Some fields are visible only to certain viewers; everyone else gets null or no field.
 
-- [ReconciliationPolicies](data-model/part-1.md#reconciliationpolicies)
-- [ReconciliationStatements](data-model/part-1.md#reconciliationstatements)
-- [ReconciliationWrite](data-model/part-1.md#reconciliationwrite)
-- [MetricRegistry](data-model/part-1.md#metricregistry)
-- [MetricQueryResult](data-model/part-1.md#metricqueryresult)
-- [ReviewsPage](data-model/part-1.md#reviewspage)
-- [TripInvoicePage](data-model/part-1.md#tripinvoicepage)
-- [TripInvoiceDetail](data-model/part-1.md#tripinvoicedetail)
-- [TripInvoiceCreated](data-model/part-1.md#tripinvoicecreated)
-- [TripInvoiceCreatedWrite](data-model/part-1.md#tripinvoicecreatedwrite)
-- [TripInvoiceVoided](data-model/part-1.md#tripinvoicevoided)
-- [TripInvoiceVoidedWrite](data-model/part-1.md#tripinvoicevoidedwrite)
-- [BookingQuoteEstimate](data-model/part-1.md#bookingquoteestimate)
-- [BookingCalendar](data-model/part-1.md#bookingcalendar)
-- [FleetFeeSettings](data-model/part-1.md#fleetfeesettings)
-- [FleetFinanceSettings](data-model/part-1.md#fleetfinancesettings)
-- [FleetFeeSettingsWrite](data-model/part-1.md#fleetfeesettingswrite)
-- [FleetFinanceSettingsWrite](data-model/part-1.md#fleetfinancesettingswrite)
-- [RideOptionState](data-model/part-1.md#rideoptionstate)
-- [RideOptionStateWrite](data-model/part-1.md#rideoptionstatewrite)
-- [ZoneFareReference](data-model/part-1.md#zonefarereference)
-- [ZoneFarePage](data-model/part-1.md#zonefarepage)
-- [ZoneFareWrite](data-model/part-1.md#zonefarewrite)
-- [ZoneBoundary](data-model/part-1.md#zoneboundary)
-- [ServiceZone](data-model/part-1.md#servicezone)
-- [ServiceZoneWrite](data-model/part-1.md#servicezonewrite)
-- [ServiceZoneList](data-model/part-1.md#servicezonelist)
-- [ZoneFaresWrite](data-model/part-1.md#zonefareswrite)
-- [PromoCode](data-model/part-1.md#promocode)
-- [PromoCodeList](data-model/part-1.md#promocodelist)
-- [PromoCodeWrite](data-model/part-1.md#promocodewrite)
-- [PromoCodeEmailWrite](data-model/part-1.md#promocodeemailwrite)
-- [DynamicPricing](data-model/part-1.md#dynamicpricing)
-- [DynamicPricingWrite](data-model/part-1.md#dynamicpricingwrite)
-- [OfficialRateList](data-model/part-1.md#officialratelist)
-- [OfficialRateImportWrite](data-model/part-1.md#officialrateimportwrite)
-- [KnownLocation](data-model/part-1.md#knownlocation)
-- [KnownLocationList](data-model/part-1.md#knownlocationlist)
-- [KnownLocationWrite](data-model/part-1.md#knownlocationwrite)
-- [FleetIconCandidates](data-model/part-1.md#fleeticoncandidates)
-- [VehicleWrite](data-model/part-1.md#vehiclewrite)
-- [FleetMemberSettings](data-model/part-1.md#fleetmembersettings)
-- [FleetMemberSettingsWrite](data-model/part-1.md#fleetmembersettingswrite)
-- [FleetMemberWrite](data-model/part-1.md#fleetmemberwrite)
-- [FleetJoinLink](data-model/part-1.md#fleetjoinlink)
-- [FleetJoinLinkWrite](data-model/part-1.md#fleetjoinlinkwrite)
-- [MembershipEvent](data-model/part-1.md#membershipevent)
-- [MembershipEventPage](data-model/part-1.md#membershipeventpage)
-- [MemberDocuments](data-model/part-1.md#memberdocuments)
-- [MemberDocumentsPage](data-model/part-1.md#memberdocumentspage)
-- [MemberDocumentsWrite](data-model/part-1.md#memberdocumentswrite)
-- [FleetMemberRemoval](data-model/part-1.md#fleetmemberremoval)
-- [FleetMemberRemovalWrite](data-model/part-2.md#fleetmemberremovalwrite)
-- [FleetMemberNameWrite](data-model/part-2.md#fleetmembernamewrite)
-- [MemberOnlineRequest](data-model/part-2.md#memberonlinerequest)
-- [MemberOnlineRequestWrite](data-model/part-2.md#memberonlinerequestwrite)
-- [VehicleUpdateWrite](data-model/part-2.md#vehicleupdatewrite)
-- [VehicleRemovalWrite](data-model/part-2.md#vehicleremovalwrite)
-- [FareRead](data-model/part-2.md#fareread)
-- [TripAdjustmentWrite](data-model/part-2.md#tripadjustmentwrite)
-- [FareWrite](data-model/part-2.md#farewrite)
-- [FareReadPage](data-model/part-2.md#farereadpage)
-- [FareAuditPage](data-model/part-2.md#fareauditpage)
-- [FeedbackVote](data-model/part-2.md#feedbackvote)
-- [FeedbackFollow](data-model/part-2.md#feedbackfollow)
-- [FeedbackSubmissionWrite](data-model/part-2.md#feedbacksubmissionwrite)
-- [FeedbackVoteWrite](data-model/part-2.md#feedbackvotewrite)
-- [FeedbackFollowWrite](data-model/part-2.md#feedbackfollowwrite)
-- [FeedbackCommentWrite](data-model/part-2.md#feedbackcommentwrite)
-- [FeedbackCategories](data-model/part-2.md#feedbackcategories)
-- [FeedbackItemPage](data-model/part-2.md#feedbackitempage)
-- [FeedbackSimilarIdeas](data-model/part-2.md#feedbacksimilarideas)
-- [FeedbackDetail](data-model/part-2.md#feedbackdetail)
-- [FeedbackChangelogEntry](data-model/part-2.md#feedbackchangelogentry)
-- [FeedbackChangelogPage](data-model/part-2.md#feedbackchangelogpage)
-- [FeedbackItem](data-model/part-2.md#feedbackitem)
-- [FeedbackComment](data-model/part-2.md#feedbackcomment)
-- [FeedbackStatusEvent](data-model/part-2.md#feedbackstatusevent)
-- [FeedbackAvailability](data-model/part-2.md#feedbackavailability)
-- [FeedbackAttachment](data-model/part-2.md#feedbackattachment)
-- [BookingBlock](data-model/part-2.md#bookingblock)
-- [BookingBlockList](data-model/part-2.md#bookingblocklist)
-- [BookingBlockWrite](data-model/part-2.md#bookingblockwrite)
-- [DriverSite](data-model/part-2.md#driversite)
-- [DriverSiteSettings](data-model/part-2.md#driversitesettings)
-- [DriverSiteSettingsWrite](data-model/part-2.md#driversitesettingswrite)
-- [PersonalBookingSettings](data-model/part-2.md#personalbookingsettings)
-- [PersonalBookingSettingsWrite](data-model/part-2.md#personalbookingsettingswrite)
-- [NotificationPreference](data-model/part-2.md#notificationpreference)
-- [NotificationPreferences](data-model/part-2.md#notificationpreferences)
-- [NotificationPreferenceWrite](data-model/part-2.md#notificationpreferencewrite)
-- [FleetSiteDomain](data-model/part-2.md#fleetsitedomain)
-- [FleetSiteDomainWrite](data-model/part-3.md#fleetsitedomainwrite)
-- [StorefrontSettings](data-model/part-3.md#storefrontsettings)
-- [StorefrontSettingsWrite](data-model/part-3.md#storefrontsettingswrite)
-- [GoogleMapsLink](data-model/part-3.md#googlemapslink)
-- [GoogleMapsLinkWrite](data-model/part-3.md#googlemapslinkwrite)
-- [GooglePlaceSearch](data-model/part-3.md#googleplacesearch)
-- [SeoOverview](data-model/part-3.md#seooverview)
-- [MarketingOverview](data-model/part-3.md#marketingoverview)
-- [DriverPerformance](data-model/part-3.md#driverperformance)
-- [PrivacySettings](data-model/part-3.md#privacysettings)
-- [PrivacySettingsWrite](data-model/part-3.md#privacysettingswrite)
-- [VoiceAgentSettings](data-model/part-3.md#voiceagentsettings)
-- [VoiceAgentSettingsWrite](data-model/part-3.md#voiceagentsettingswrite)
-- [NotificationWebhook](data-model/part-3.md#notificationwebhook)
-- [NotificationWebhookWrite](data-model/part-3.md#notificationwebhookwrite)
-- [NotificationWebhooks](data-model/part-3.md#notificationwebhooks)
-- [WebsitePage](data-model/part-3.md#websitepage)
-- [WebsitePageSummary](data-model/part-3.md#websitepagesummary)
-- [WebsitePages](data-model/part-3.md#websitepages)
-- [WebsitePageWrite](data-model/part-3.md#websitepagewrite)
-- [QuoteActionResult](data-model/part-3.md#quoteactionresult)
-- [QuoteActionWrite](data-model/part-3.md#quoteactionwrite)
-- [QuoteSummary](data-model/part-3.md#quotesummary)
-- [QuoteDetail](data-model/part-3.md#quotedetail)
-- [QuotePage](data-model/part-3.md#quotepage)
-- [QuoteWrite](data-model/part-3.md#quotewrite)
-- [MeterPayStatus](data-model/part-3.md#meterpaystatus)
-- [SubscriptionOverview](data-model/part-3.md#subscriptionoverview)
-- [PlanCatalog](data-model/part-3.md#plancatalog)
-- [ActionLink](data-model/part-3.md#actionlink)
-- [ChangeRequest](data-model/part-3.md#changerequest)
-- [ChangeRequestPage](data-model/part-3.md#changerequestpage)
-- [Whoami](data-model/part-3.md#whoami)
-- [FleetSummary](data-model/part-3.md#fleetsummary)
-- [FleetDetail](data-model/part-3.md#fleetdetail)
-- [FleetMember](data-model/part-3.md#fleetmember)
-- [Vehicle](data-model/part-3.md#vehicle)
-- [Trip](data-model/part-3.md#trip)
-- [TripPage](data-model/part-3.md#trippage)
-- [RideRequest](data-model/part-3.md#riderequest)
-- [BookingCancellation](data-model/part-3.md#bookingcancellation)
-- [BookingCancellationWrite](data-model/part-3.md#bookingcancellationwrite)
-- [BookingPaymentReminder](data-model/part-3.md#bookingpaymentreminder)
-- [BookingPaymentReminderWrite](data-model/part-3.md#bookingpaymentreminderwrite)
-- [BookingChange](data-model/part-3.md#bookingchange)
-- [BookingChangeWrite](data-model/part-3.md#bookingchangewrite)
-- [BookingLifecycle](data-model/part-3.md#bookinglifecycle)
-- [BookingLifecycleWrite](data-model/part-3.md#bookinglifecyclewrite)
-- [DispatchOffer](data-model/part-3.md#dispatchoffer)
-- [DispatchOffers](data-model/part-4.md#dispatchoffers)
-- [DispatchOfferWrite](data-model/part-4.md#dispatchofferwrite)
-- [Customer](data-model/part-4.md#customer)
-- [CustomerPage](data-model/part-4.md#customerpage)
-- [CustomerDetail](data-model/part-4.md#customerdetail)
-- [CustomerWrite](data-model/part-4.md#customerwrite)
-- [CustomerImport](data-model/part-4.md#customerimport)
-- [CustomerImportWrite](data-model/part-4.md#customerimportwrite)
-- [OperatorBooking](data-model/part-4.md#operatorbooking)
-- [OperatorBookingWrite](data-model/part-4.md#operatorbookingwrite)
-- [QuoteBookingConversion](data-model/part-4.md#quotebookingconversion)
-- [QuoteBookingConversionWrite](data-model/part-4.md#quotebookingconversionwrite)
-- [TripVoidRequest](data-model/part-4.md#tripvoidrequest)
-- [TripVoidRequestWrite](data-model/part-4.md#tripvoidrequestwrite)
-- [TripNote](data-model/part-4.md#tripnote)
-- [TripNoteWrite](data-model/part-4.md#tripnotewrite)
-- [Booking](data-model/part-4.md#booking)
-- [BookingPage](data-model/part-4.md#bookingpage)
-- [BookingAuditLog](data-model/part-4.md#bookingauditlog)
-- [EarningsSummary](data-model/part-4.md#earningssummary)
-- [TaxSummary](data-model/part-4.md#taxsummary)
-- [MileageReport](data-model/part-4.md#mileagereport)
-- [AccountingSummary](data-model/part-4.md#accountingsummary)
-- [LedgerEntryPage](data-model/part-4.md#ledgerentrypage)
-- [DriverBalancePage](data-model/part-4.md#driverbalancepage)
-- [SettlementPage](data-model/part-4.md#settlementpage)
-- [AccountingExceptionPage](data-model/part-4.md#accountingexceptionpage)
-- [DriverAccounting](data-model/part-4.md#driveraccounting)
-- [DataExport](data-model/part-4.md#dataexport)
-- [FleetSettings](data-model/part-4.md#fleetsettings)
-- [FleetSettingsWrite](data-model/part-4.md#fleetsettingswrite)
-- [BookingSettings](data-model/part-4.md#bookingsettings)
-- [BookingSettingsWrite](data-model/part-4.md#bookingsettingswrite)
-- [RideOptionDetail](data-model/part-4.md#rideoptiondetail)
-- [RideOptionWrite](data-model/part-4.md#rideoptionwrite)
-- [VehicleAssignmentWrite](data-model/part-4.md#vehicleassignmentwrite)
-- [MyProfile](data-model/part-4.md#myprofile)
-- [MyProfileWrite](data-model/part-4.md#myprofilewrite)
-- [DriverAvailability](data-model/part-4.md#driveravailability)
-- [DriverAvailabilityWrite](data-model/part-4.md#driveravailabilitywrite)
-- [OnboardingChecklist](data-model/part-5.md#onboardingchecklist)
+For an object's fields, call `explain_data` with the tool that returns it (and optionally a field), or read the Data model section of https://www.meterapp.co/llms-full.txt.
+
+- `ReconciliationPolicies`
+- `ReconciliationStatements`: Per-member contribution statements. Activity-period collections and lifetime assessment balances are separate. Currencies are never combined. Defaults to the current month in the fleet timezone; supply explicit timestamps for all-time history. Page members and entries independently.
+- `ReconciliationWrite`
+- `MetricRegistry`: Result of list_metrics.
+- `MetricQueryResult`: Bounded metric query with explicit missing data and per-metric caveats.
+- `ReviewsPage`: Reviews ordered newest first with a stable timestamp and ID cursor.
+- `TripInvoicePage`: One authorized page of personal or fleet trip invoices.
+- `TripInvoiceDetail`: Authorized invoice amounts and bounded lines without stored payment details, provider identifiers, contacts, raw events or notification errors.
+- `TripInvoiceCreated`: Finite native draft invoice creation receipt after confirmation; no delivery or payment.
+- `TripInvoiceCreatedWrite`: Native draft invoice created after confirmation. No message or payment was sent.
+- `TripInvoiceVoided`: Finite native void receipt without provider identifiers or payer contacts.
+- `TripInvoiceVoidedWrite`: Invoice voided after confirmation; no message or payment is sent.
+- `BookingQuoteEstimate`: Read-only booking price estimates with currency minor units and explicit limitations.
+- `BookingCalendar`: Complete authorized calendar window with current protection and availability settings.
+- `FleetFeeSettings`: Fleet custom-fare permission without private account metadata.
+- `FleetFinanceSettings`: Exact stored fleet payout and fee settings; no provider account identifiers or inferred defaults.
+- `FleetFeeSettingsWrite`: Fleet custom-fare permission after confirmation.
+- `FleetFinanceSettingsWrite`: Exact fleet finance settings after confirmation.
+- `RideOptionState`: Saved ride option identity, type, booking mode, capacity and default fare reference.
+- `RideOptionStateWrite`: Saved ride option, or null after deletion. Pricing detail is read separately.
+- `ZoneFareReference`: One exact pickup/destination/ride-option mapping to an existing fare.
+- `ZoneFarePage`: Bounded page of exact zone fare mappings and its continuation cursor.
+- `ZoneFareWrite`: Saved zone fare mapping, or null after removing the mapping.
+- `ZoneBoundary`: A service zone boundary found from a plain-language description, ready to save as a zone.
+- `ServiceZone`: A saved fleet service zone. Geometry is not exposed.
+- `ServiceZoneWrite`: Result of save_service_zone: what changed and the saved zone.
+- `ServiceZoneList`: The fleet's service zones.
+- `ZoneFaresWrite`: Result of set_zone_fares: what changed and the resulting mappings.
+- `PromoCode`: A fleet booking promo code with its limits and usage. Amounts are integer minor currency units.
+- `PromoCodeList`: The fleet's promo codes.
+- `PromoCodeWrite`: Result of a promo code change: what changed and the saved code.
+- `PromoCodeEmailWrite`: Result of email_promo_code: the planned recipients and, once confirmed, the send counts.
+- `DynamicPricing`: Fleet dynamic pricing: how each ride option's final fare settles against the booking quote.
+- `DynamicPricingWrite`: Result of update_dynamic_pricing: what changed and every ride option's policy.
+- `OfficialRateList`: Official taxi tariffs in the fleet's country.
+- `OfficialRateImportWrite`: Result of import_official_rate: the fleet fare copied from the tariff.
+- `KnownLocation`: A fleet shortcut for a frequent pickup or drop-off place, offered first in booking address search.
+- `KnownLocationList`: The fleet's known locations.
+- `KnownLocationWrite`: Result of a known location change: what changed and the saved location.
+- `FleetIconCandidates`: AI-generated app icon candidates for a fleet. Nothing changes until one is saved with update_fleet_settings.
+- `VehicleWrite`: Result of create_vehicle: what changed and the vehicle after the call.
+- `FleetMemberSettings`: A fleet member's role and payout share, as changed by update_fleet_member.
+- `FleetMemberSettingsWrite`: Result of update_fleet_member: what changed and the member after the call.
+- `FleetMemberWrite`: Result of add_fleet_driver: what changed and the new member.
+- `FleetJoinLink`: The fleet's driver invite: the join code and the link built from it. Owners/admins only.
+- `FleetJoinLinkWrite`: Result of rotate_join_code: the new join code and invite link. The previous code and link no longer work.
+- `MembershipEvent`: One entry of a fleet's membership history (joins, departures, role and payout changes).
+- `MembershipEventPage`: A page of membership history, newest first.
+- `MemberDocuments`: A fleet member's document review status. Never includes document images, tax ids or license numbers.
+- `MemberDocumentsPage`: Document review status for a page of fleet members.
+- `MemberDocumentsWrite`: Result of review_member_document: what changed and the member's documents after the call.
+- `FleetMemberRemoval`: A member removed by remove_fleet_member. Their past trips and the membership history are kept.
+- `FleetMemberRemovalWrite`: Result of remove_fleet_member: what changed and the removed member.
+- `FleetMemberNameWrite`: Result of update_member_name: what changed and the member after the call.
+- `MemberOnlineRequest`: A request sent to a driver's Meter app to go online or offline. The app acts on it when it is reachable.
+- `MemberOnlineRequestWrite`: Result of set_member_online_state: what was requested and from how many devices.
+- `VehicleUpdateWrite`: Result of update_vehicle: what changed and the vehicle after the call.
+- `VehicleRemovalWrite`: Result of remove_vehicle: what changed and the vehicle as it was removed (its driver unassigned).
+- `FareRead`: Strict full supported fare pricing; preserves saved currency precision.
+- `TripAdjustmentWrite`: Preview or confirmed trip adjustment. Amounts are in the currency's smallest unit; cash-paid is bookkeeping.
+- `FareWrite`: Preview or confirmed custom fare. Deleted fares return null; stored pricing is never inferred from an audit log.
+- `FareReadPage`: A bounded page of authorized fare headlines.
+- `FareAuditPage`: A bounded page of pricing history within the current authorized ownership and visibility period.
+- `FeedbackVote`: Committed vote and following state for an authorized public idea.
+- `FeedbackFollow`: Committed following state for an authorized feedback item.
+- `FeedbackSubmissionWrite`
+- `FeedbackVoteWrite`
+- `FeedbackFollowWrite`
+- `FeedbackCommentWrite`
+- `FeedbackCategories`: Categories accepted by the feedback service.
+- `FeedbackItemPage`: A bounded page of customer-visible feedback.
+- `FeedbackSimilarIdeas`: Public duplicate suggestions; private reports are excluded.
+- `FeedbackDetail`: Authorized feedback detail with comments and status history.
+- `FeedbackChangelogEntry`: Published release notes without author identities or private feedback links.
+- `FeedbackChangelogPage`: A bounded page of actually published release notes.
+- `FeedbackItem`: Customer-visible idea or private report, filtered by current access and moderation.
+- `FeedbackComment`: Customer-visible comment with privacy-filtered author and authorized attachments.
+- `FeedbackStatusEvent`: Customer-visible feedback history event, without internal evidence or staff notes.
+- `FeedbackAvailability`: Verified availability for one target platform.
+- `FeedbackAttachment`: Authorized attachment metadata and any short-lived download address.
+- `BookingBlock`: One dated block or indefinite pause on a booking calendar.
+- `BookingBlockList`: Booking blocks on the selected calendar.
+- `BookingBlockWrite`: Result of saving or removing a booking block.
+- `DriverSite`: The signed-in driver's website.
+- `DriverSiteSettings`: The signed-in driver's public website settings.
+- `DriverSiteSettingsWrite`: Result of changing the driver's website settings.
+- `PersonalBookingSettings`: The signed-in driver's personal booking policy.
+- `PersonalBookingSettingsWrite`: Result of changing personal booking settings.
+- `NotificationPreference`: A notification preference for the signed-in account.
+- `NotificationPreferences`: Notification preferences for the signed-in account.
+- `NotificationPreferenceWrite`: Result of changing one personal notification preference.
+- `FleetSiteDomain`: Custom domain settings for a fleet booking website.
+- `FleetSiteDomainWrite`: Result of connecting, checking or disconnecting a custom domain.
+- `StorefrontSettings`: The fleet's public booking website: address, copy, brand colors, contact numbers and Google listing.
+- `StorefrontSettingsWrite`: Result of update_storefront_settings: the booking page address change and the storefront after the call.
+- `GoogleMapsLink`: The fleet's Google Maps / Business listing link and the reviews imported from it.
+- `GoogleMapsLinkWrite`: Result of link_google_maps_place or unlink_google_maps_place: the listing link after the call.
+- `GooglePlaceSearch`: Google Maps businesses matching a search, to pick the fleet's own listing.
+- `SeoOverview`: Google Search Console performance of the fleet's public booking site for the last 30 days against the 30 before.
+- `MarketingOverview`: Booking-site marketing funnel: visits, estimates, bookings, value and traffic sources over a window.
+- `DriverPerformance`: Driver productivity: trips, revenue, time online, utilization and empty miles per driver.
+- `PrivacySettings`: Fleet privacy settings: driver location sharing and which drivers riders may request by name.
+- `PrivacySettingsWrite`: Result of update_privacy_settings: what changed and the privacy settings after the call.
+- `VoiceAgentSettings`: The fleet's AI phone booking agent settings; no call transcripts or phone provider IDs.
+- `VoiceAgentSettingsWrite`: Result of update_voice_agent_settings: what changed and the settings after the call.
+- `NotificationWebhook`: A fleet notification webhook; never includes its signing value or full URL.
+- `NotificationWebhookWrite`: Result of changing an existing fleet notification webhook.
+- `NotificationWebhooks`: The fleet's notification webhook subscriptions.
+- `WebsitePage`: Complete stored page returned by a scoped read or confirmed write, including an explicit committed deletion state.
+- `WebsitePageSummary`: Public website page metadata; no Markdown body or internal audit fields.
+- `WebsitePages`: Current administrator website-page listing; Markdown bodies are intentionally omitted.
+- `WebsitePageWrite`
+- `QuoteActionResult`: Committed quote action and truthful notification processing state without recipient or provider details.
+- `QuoteActionWrite`: Saved quote lifecycle confirmation and immutable committed outcome; no booking or money movement.
+- `QuoteSummary`: An authorized stored quote summary, excluding contact details, notes, preview/receipt internals, private delivery links and conversion leases.
+- `QuoteDetail`: Authorized quote detail with minimal current notification processing; excludes job IDs, provider IDs, recipient data and private packets.
+- `QuotePage`: A bounded page of currently authorized stored quotes.
+- `QuoteWrite`: Saved quote creation or pricing preview and immutable committed outcome; does not send or convert the quote.
+- `MeterPayStatus`: Read-only Meter Pay readiness with safe setup guidance and no provider IDs, URLs or KYC values.
+- `SubscriptionOverview`: Read-only plan and subscription state with the hand-off actions to upgrade, change, cancel or update payment. No provider IDs, invoices or card details.
+- `PlanCatalog`: Meter plans with current prices, purchase channels and the capabilities each unlocks. Read-only; subscribing happens in Meter through get_action_link.
+- `ActionLink`: Human continuation in Meter. Issuing a link never purchases, pays, refunds, or deletes anything.
+- `ChangeRequest`: An actor-owned change history entry. Never includes stored input, basis, result, or internal completion identifiers.
+- `ChangeRequestPage`: A page of the signed-in actor’s assistant changes, with an opaque continuation cursor.
+- `Whoami`: Result of `whoami`: who is calling and what they may read.
+- `FleetSummary`: A fleet as seen in list_fleets.
+- `FleetDetail`: Result of get_fleet. Drivers get public info; owners/admins also get settings and the driver invite.
+- `FleetMember`: A fleet member as listed by list_fleet_members (owners/admins only).
+- `Vehicle`: A fleet vehicle as listed by list_vehicles.
+- `Trip`: A metered trip. No GPS traces, device info or payment-provider ids.
+- `TripPage`: Result of list_trips: a page of trips, newest first.
+- `RideRequest`: A ride request preview or the created booking.
+- `BookingCancellation`: Minimal committed booking cancellation; never proof of provider money movement.
+- `BookingPaymentReminder`: Minimal queued reminder; never proof of remote delivery.
+- `BookingPaymentReminderWrite`: Preview or queued booking payment reminder.
+- `BookingChange`: Immutable minimal booking outcome; read current details with get_booking.
+- `BookingChangeWrite`: Preview or confirmed saved booking change with immutable outcome.
+- `BookingLifecycle`: Immutable minimal outcome of a driver or dispatcher booking step; read current details with get_booking.
+- `BookingLifecycleWrite`: Preview or confirmed saved booking step with immutable outcome.
+- `DispatchOffer`: A ride offered to the calling driver by realtime dispatch. Offers expire within seconds to minutes.
+- `DispatchOffers`: Pending dispatch offers.
+- `DispatchOfferWrite`: Preview or confirmed answer to a dispatch offer.
+- `Customer`: A rider who has booked with the fleet (or with a solo driver). Contact fields follow the web console's customer list.
+- `CustomerPage`: Customers, most recent booking first.
+- `CustomerDetail`: One customer with their recent bookings.
+- `CustomerWrite`: Preview or result of create_customer / update_customer: the customer as the Customers page lists them (null in a preview of a customer Meter does not know yet).
+- `CustomerImport`: A customer import: what each row would do (preview) or did (applied).
+- `CustomerImportWrite`: Preview or result of import_customers.
+- `OperatorBooking`: A booking an operator creates for a customer: preview, or the created booking.
+- `OperatorBookingWrite`: Preview or result of create_booking.
+- `QuoteBookingConversion`: A quote turned into a booking by its operator.
+- `QuoteBookingConversionWrite`: Preview or result of book_quote.
+- `TripVoidRequest`: A request to void a fleet trip and its review. Approving refunds a paid card trip.
+- `TripVoidRequestWrite`: Preview or confirmed trip void request or review.
+- `TripNote`: A trip's private internal note.
+- `TripNoteWrite`: Preview or confirmed trip note change.
+- `Booking`: A booking (scheduled ride). No payment-provider ids, internal snapshots or dispatch internals.
+- `BookingPage`: Result of list_bookings. Cursor pagination is by scheduled time.
+- `BookingAuditLog`: Result of get_booking_audit_log.
+- `EarningsSummary`: Result of get_earnings: Meter Pay payouts, not cash collected. Use get_accounting_summary for the full ledger.
+- `TaxSummary`: Tax amounts from native scalar trip pricing. Advanced fare models are omitted and mark the report incomplete.
+- `MileageReport`: Native Mileage tracker classifications. No location traces or assumed tax deduction rate.
+- `AccountingSummary`: Result of get_accounting_summary (owners/admins). Full ledger view: cash, card, payouts and balances.
+- `LedgerEntryPage`: Result of list_ledger_entries: ledger rows, newest first, in the requested window.
+- `DriverBalancePage`: Result of list_driver_balances: per-driver balances and collections per currency for the window.
+- `SettlementPage`: Result of list_settlements: newest first.
+- `AccountingExceptionPage`: Result of list_accounting_exceptions.
+- `DriverAccounting`: Result of get_driver_accounting: one driver's balance, trips and settlements.
+- `DataExport`: Result of export_data: one chunk of a dataset rendered from the authorized list tools. Money columns have *_minor integers plus a decimal string column; timestamps are ISO 8601 in the fleet timezone.
+- `FleetSettings`: Editable public and operational settings of a fleet (owners/admins). Never contains join codes, payout or payment-provider data.
+- `FleetSettingsWrite`: Result of update_fleet_settings: what changed and the fleet settings after the call.
+- `BookingSettings`: Booking policy of a fleet (owners/admins): dispatch, payment, lead time, cancellation terms.
+- `BookingSettingsWrite`: Result of update_booking_settings: what changed and the booking settings after the call.
+- `RideOptionDetail`: A bookable ride option with its editable default fare (owners/admins).
+- `RideOptionWrite`: Result of update_ride_option: what changed and the ride option after the call.
+- `VehicleAssignmentWrite`: Result of assign_vehicle: the vehicle with its (new) assigned_driver.
+- `MyProfile`: The caller's own editable profile. Role, fleet, payout and verification data are not editable through this server.
+- `MyProfileWrite`: Result of update_my_profile: what changed and your profile after the call.
+- `DriverAvailability`: The caller's weekly availability that riders see when booking a specific driver.
+- `DriverAvailabilityWrite`: Result of update_my_availability: what changed and the weekly schedule after the call.
+- `OnboardingChecklist`: Result of get_onboarding_checklist: setup progress for a fleet with the tool or page that completes each step. Payment-provider ids are never included.

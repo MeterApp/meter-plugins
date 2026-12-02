@@ -96,21 +96,18 @@ Generated from the `@meterapp/meter-sdk` catalog (server version 2.0.1); do not 
 | [`get_booking_calendar`](tools/part-1.md#get_booking_calendar) | solo_driver, fleet_admin, fleet_owner | no | BookingCalendar |
 | [`quote_booking`](tools/part-1.md#quote_booking) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | BookingQuoteEstimate |
 | [`list_bookings`](tools/part-1.md#list_bookings) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | BookingPage |
-| [`get_booking`](tools/part-1.md#get_booking) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | Booking |
+| [`get_booking`](tools/part-2.md#get_booking) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | Booking |
 | [`get_booking_audit_log`](tools/part-2.md#get_booking_audit_log) | solo_driver, fleet_driver, fleet_admin, fleet_owner, rider | no | BookingAuditLog |
 | [`update_booking_settings`](tools/part-2.md#update_booking_settings) | fleet_admin, fleet_owner | yes (saved proposal + confirmation) | BookingSettingsWrite |
 | [`assign_booking`](tools/part-2.md#assign_booking) | fleet_owner, fleet_admin | yes (saved proposal + confirmation) | BookingChangeWrite |
 | [`unassign_booking`](tools/part-2.md#unassign_booking) | fleet_owner, fleet_admin | yes (saved proposal + confirmation) | BookingChangeWrite |
 | [`update_booking`](tools/part-2.md#update_booking) | fleet_owner, fleet_admin, fleet_driver, solo_driver | yes (saved proposal + confirmation) | BookingChangeWrite |
-| [`cancel_booking`](tools/part-2.md#cancel_booking) | fleet_owner, fleet_admin, fleet_driver, solo_driver, rider | yes (saved proposal + confirmation) | BookingCancellationWrite |
 | [`send_payment_reminder`](tools/part-2.md#send_payment_reminder) | fleet_owner, fleet_admin | yes (saved proposal + confirmation) | BookingPaymentReminderWrite |
 | [`list_booking_blocks`](tools/part-2.md#list_booking_blocks) | solo_driver, fleet_admin, fleet_owner | no | BookingBlockList |
 | [`save_booking_block`](tools/part-2.md#save_booking_block) | solo_driver, fleet_admin, fleet_owner | yes (saved proposal + confirmation) | BookingBlockWrite |
 | [`remove_booking_block`](tools/part-2.md#remove_booking_block) | solo_driver, fleet_admin, fleet_owner | yes (saved proposal + confirmation) | BookingBlockWrite |
 | [`accept_booking`](tools/part-2.md#accept_booking) | fleet_owner, fleet_admin, fleet_driver, solo_driver | yes (saved proposal + confirmation) | BookingLifecycleWrite |
 | [`record_booking_progress`](tools/part-2.md#record_booking_progress) | fleet_owner, fleet_admin, fleet_driver, solo_driver | yes (saved proposal + confirmation) | BookingLifecycleWrite |
-| [`complete_booking`](tools/part-2.md#complete_booking) | fleet_owner, fleet_admin, fleet_driver, solo_driver | yes (saved proposal + confirmation) | BookingLifecycleWrite |
-| [`report_booking_no_show`](tools/part-2.md#report_booking_no_show) | fleet_owner, fleet_admin, fleet_driver, solo_driver | yes (saved proposal + confirmation) | BookingLifecycleWrite |
 | [`change_booking_pickup_time`](tools/part-2.md#change_booking_pickup_time) | fleet_owner, fleet_admin, fleet_driver, solo_driver | yes (saved proposal + confirmation) | BookingLifecycleWrite |
 | [`list_dispatch_offers`](tools/part-2.md#list_dispatch_offers) | fleet_owner, fleet_admin, fleet_driver | no | DispatchOffers |
 | [`respond_to_dispatch_offer`](tools/part-2.md#respond_to_dispatch_offer) | fleet_owner, fleet_admin, fleet_driver | yes (saved proposal + confirmation) | DispatchOfferWrite |
@@ -122,7 +119,6 @@ Generated from the `@meterapp/meter-sdk` catalog (server version 2.0.1); do not 
 | [`update_customer`](tools/part-2.md#update_customer) | fleet_owner, fleet_admin, solo_driver | yes (saved proposal + confirmation) | CustomerWrite |
 | [`import_customers`](tools/part-2.md#import_customers) | fleet_owner, fleet_admin, solo_driver | yes (saved proposal + confirmation) | CustomerImportWrite |
 | [`request_trip_void`](tools/part-2.md#request_trip_void) | fleet_owner, fleet_admin, fleet_driver | yes (saved proposal + confirmation) | TripVoidRequestWrite |
-| [`review_trip_void`](tools/part-2.md#review_trip_void) | fleet_owner, fleet_admin | yes (saved proposal + confirmation) | TripVoidRequestWrite |
 | [`update_trip_note`](tools/part-2.md#update_trip_note) | fleet_owner, fleet_admin, fleet_driver, solo_driver | yes (saved proposal + confirmation) | TripNoteWrite |
 | [`send_quote`](tools/part-2.md#send_quote) | solo_driver, fleet_admin, fleet_owner | yes (saved proposal + confirmation) | QuoteActionWrite |
 | [`extend_quote`](tools/part-2.md#extend_quote) | solo_driver, fleet_admin, fleet_owner | yes (saved proposal + confirmation) | QuoteActionWrite |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.6 (2026-12-02)
+
+`references/data-model.md` now names each object a tool returns and points to `explain_data` and https://www.meterapp.co/llms-full.txt for its fields, so the plugin stays within the size the Claude plugin directory reviews. Tools, skills and sign-in did not change.
+
 ## 2.0.5 (2026-11-11)
 
 Configure personal booking policies, driver websites and notification preferences. Manage booking blocks and pauses on personal and fleet calendars, update existing fleet webhooks, and remove unused service zones.
