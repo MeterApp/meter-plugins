@@ -1,6 +1,6 @@
 # AGENTS.md — the Meter cross-agent plugins
 
-Two plugins, Meter for Drivers & Fleets and Meter Rides, each packaged natively
+Two plugins, MeterApp for Drivers & Fleets and Meter Rides, each packaged natively
 for Claude Code and Codex, plus the vendor-neutral Open Plugins manifest. This directory is the source of truth and
 is published verbatim to the public `MeterApp/meter-plugins` repository, where
 these files sit at the repository root. Everything here is customer- and
@@ -15,7 +15,7 @@ one hosted MCP server, so the directory can pair it with that server's connector
 | --- | --- |
 | `.claude-plugin/marketplace.json` | `/plugin marketplace add MeterApp/meter-plugins` |
 | `.agents/plugins/marketplace.json` | `codex plugin marketplace add MeterApp/meter-plugins` |
-| `fleet/` | The plugin `meter-fleet` (Meter for Drivers & Fleets), server `https://www.meterapp.co/api/mcp/fleet` |
+| `fleet/` | The plugin `meter-fleet` (MeterApp for Drivers & Fleets), server `https://www.meterapp.co/api/mcp/fleet` |
 | `rides/` | The plugin `meter-rides` (Meter Rides), server `https://www.meterapp.co/api/mcp/rider` |
 
 Inside each plugin folder:
@@ -71,10 +71,13 @@ LICENSE, CHANGELOG, icon and references, and links nothing outside itself.
   and the tools reference is split into parts of at most 32 KB
   (`PLUGIN_REFERENCE_MAX_BYTES`). The plugin validator checks both budgets
   before publication.
-- **The author is `meterapp.co`.** The directory refuses an author name of
-  "Meter", "MeterApp", "Meter App" or "Meter App LLC" as confusable with the
-  "Claude Meter" listing (generic prefixes and suffixes are ignored). Every
-  manifest and the marketplace owner use `meterapp.co`, which passes.
+- **Author names avoid "Meter" plus a generic word.** The directory refuses an
+  author name of "Meter", "MeterApp", "Meter App" or "Meter App LLC" as
+  confusable with the "Claude Meter" listing (generic prefixes and suffixes
+  are ignored), and refused Rides 2.0.8 for `meterapp.co` (2026-12-03) even
+  though Validate passed it. Rides uses "Rider by MeterApp" in all three
+  manifests; fleet and the marketplace owner still use `meterapp.co`. Validate
+  does not prove this check: only a real scan does.
 - **Product facts do not drift.** Tool names, roles and argument names come from
   the generated references; a skill that quotes them must match. The combined
   `/api/mcp` server was removed and now answers 410. Every published link uses

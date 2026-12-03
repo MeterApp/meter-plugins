@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.10 (2026-12-03)
+
+- Released with Meter Rides. This plugin did not change.
+
+## 2.0.9 (2026-12-03)
+
+- The plugin's title is now MeterApp for Drivers & Fleets. Tools, skills and sign-in did not change.
+
 ## 2.0.8 (2026-12-02)
 
 - The AI phone booking agent's tools and this README say the agent answers calls to the fleet's number only and always opens by saying it is an AI. Driver productivity now lists drivers by name and no longer orders them by revenue. Skills and sign-in did not change.

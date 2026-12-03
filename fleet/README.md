@@ -1,4 +1,4 @@
-# Meter for Drivers & Fleets — plugin for Claude Code and Codex
+# MeterApp for Drivers & Fleets — plugin for Claude Code and Codex
 
 [Meter](https://www.meterapp.co) is the taxi meter and fleet platform: drivers run a meter in the Meter app, and fleets manage drivers, vehicles, fares, scheduled bookings and money. This plugin gives your agent the view you already have in the Meter apps, through the hosted Meter for Drivers & Fleets MCP server, with your own Meter sign-in. Booking rides as a rider is a separate plugin, Meter Rides, in the same marketplace.
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.10 (2026-12-03)
+
+- The author is listed as Rider by MeterApp. Tools, skills and sign-in did not change.
+
+## 2.0.9 (2026-12-03)
+
+- Released alongside the MeterApp for Drivers & Fleets rename. Tools, skills and sign-in did not change.
+
 ## 2.0.8 (2026-12-02)
 
 - Released with Meter for Drivers & Fleets. This plugin did not change.
