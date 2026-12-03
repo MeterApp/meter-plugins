@@ -4,7 +4,7 @@
 
 | Plugin | For | Server | Folder |
 | --- | --- | --- | --- |
-| **Meter for Drivers & Fleets** (`meter-fleet`) | Drivers and fleet owners: trips, bookings, drivers, vehicles, earnings, accounting, onboarding and settings | `https://www.meterapp.co/api/mcp/fleet` | [fleet](fleet/README.md) |
+| **MeterApp for Drivers & Fleets** (`meter-fleet`) | Drivers and fleet owners: trips, bookings, drivers, vehicles, earnings, accounting, onboarding and settings | `https://www.meterapp.co/api/mcp/fleet` | [fleet](fleet/README.md) |
 | **Meter Rides** (`meter-rides`) | Riders: book, follow and cancel your own taxi rides, and look back at them | `https://www.meterapp.co/api/mcp/rider` | [rides](rides/README.md) |
 
 Sign in with your Meter account the first time a tool is used. Your agent then sees exactly what you see in the Meter apps.

@@ -1,8 +1,20 @@
 # Changelog
 
+## 2.0.9 (2026-12-03)
+
+- The plugin's title is now MeterApp for Drivers & Fleets. Tools, skills and sign-in did not change.
+
+## 2.0.8 (2026-12-02)
+
+- The AI phone booking agent's tools and this README say the agent answers calls to the fleet's number only and always opens by saying it is an AI. Driver productivity now lists drivers by name and no longer orders them by revenue. Skills and sign-in did not change.
+
+## 2.0.7 (2026-12-02)
+
+- `references/data-model.md` now names each object a tool returns and points to `explain_data` and https://www.meterapp.co/llms-full.txt for its fields, which keeps the plugin within the directory's size limit. Tools, skills and sign-in did not change.
+
 ## 2.0.6 (2026-12-02)
 
-- `references/data-model.md` now names each object a tool returns and points to `explain_data` and https://www.meterapp.co/llms-full.txt for its fields, and the tools reference is split into smaller files, so the directory's policy review can read the whole plugin. The author is listed as meterapp.co. Tools, skills and sign-in did not change.
+- Split the generated references into smaller files so the directory's policy review can read all of them, and list the author as meterapp.co. Tools, skills and sign-in did not change.
 
 ## 2.0.5 (2026-11-11)
 

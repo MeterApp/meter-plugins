@@ -1,6 +1,6 @@
 # AGENTS.md — the Meter cross-agent plugins
 
-Two plugins, Meter for Drivers & Fleets and Meter Rides, each packaged natively
+Two plugins, MeterApp for Drivers & Fleets and Meter Rides, each packaged natively
 for Claude Code and Codex, plus the vendor-neutral Open Plugins manifest. This directory is the source of truth and
 is published verbatim to the public `MeterApp/meter-plugins` repository, where
 these files sit at the repository root. Everything here is customer- and
@@ -15,7 +15,7 @@ one hosted MCP server, so the directory can pair it with that server's connector
 | --- | --- |
 | `.claude-plugin/marketplace.json` | `/plugin marketplace add MeterApp/meter-plugins` |
 | `.agents/plugins/marketplace.json` | `codex plugin marketplace add MeterApp/meter-plugins` |
-| `fleet/` | The plugin `meter-fleet` (Meter for Drivers & Fleets), server `https://www.meterapp.co/api/mcp/fleet` |
+| `fleet/` | The plugin `meter-fleet` (MeterApp for Drivers & Fleets), server `https://www.meterapp.co/api/mcp/fleet` |
 | `rides/` | The plugin `meter-rides` (Meter Rides), server `https://www.meterapp.co/api/mcp/rider` |
 
 Inside each plugin folder:
