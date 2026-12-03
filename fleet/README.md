@@ -65,6 +65,8 @@ Your host opens the Meter sign-in (OAuth 2.1) and keeps the connection. The host
 - Every settings change is a dry run first. `dry_run` defaults to false, so the agent sets `dry_run: true`, shows the exact `changes` (`field`, `from`, `to`), waits for an explicit yes, then repeats the call to apply. Fares are never changed without stating the from and to values.
 - A permission error is final for that person. The agent switches to a tool that fits their role instead of retrying.
 - Results never contain payment-provider ids, GPS traces, internal notes or other people's contact details beyond what the role allows. See [references/safety.md](references/safety.md).
+- The fleet's AI phone booking agent only answers calls to the fleet's own number; the plugin never places calls. Every call opens with the agent saying it is an AI assistant, and a fleet's custom instructions cannot turn that off.
+- Driver productivity lists drivers by name with their activity figures. Nothing scores or ranks a named driver.
 
 ## What the plugin sends, and where
 

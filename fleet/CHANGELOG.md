@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.8 (2026-12-02)
+
+- The AI phone booking agent's tools and this README say the agent answers calls to the fleet's number only and always opens by saying it is an AI. Driver productivity now lists drivers by name and no longer orders them by revenue. Skills and sign-in did not change.
+
 ## 2.0.7 (2026-12-02)
 
 - `references/data-model.md` now names each object a tool returns and points to `explain_data` and https://www.meterapp.co/llms-full.txt for its fields, which keeps the plugin within the directory's size limit. Tools, skills and sign-in did not change.

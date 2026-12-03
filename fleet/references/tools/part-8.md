@@ -104,9 +104,9 @@ Example:
 ```
 ## get_driver_performance
 
-**Get driver performance / productivity** · personas: `fleet_admin, fleet_owner` · read-only · returns `DriverPerformance`
+**Get driver productivity** · personas: `fleet_admin, fleet_owner` · read-only · returns `DriverPerformance`
 
-Driver productivity for a date range (default last 30 days): per driver trips, shifts, revenue, revenue per hour, time online, time on trips, idle time, utilization and empty-mile share, plus fleet totals. Owners and admins of an operational fleet. Drivers are ordered by revenue; filter with driver_id. Revenue is in minor currency units. For trip lists use list_trips; for earnings payouts use get_earnings.
+Driver productivity for a date range (default last 30 days): per driver trips, shifts, revenue, revenue per hour, time online, time on trips, idle time, utilization and empty-mile share, plus fleet totals. Owners and admins of an operational fleet. Drivers are listed alphabetically by name; the figures describe activity and do not score or rank anyone. Filter with driver_id. Revenue is in minor currency units. For trip lists use list_trips; for earnings payouts use get_earnings.
 
 | Argument | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -114,7 +114,7 @@ Driver productivity for a date range (default last 30 days): per driver trips, s
 | `from` | string (date) | no |  | First day (inclusive). Defaults to 30 days ago. |
 | `to` | string (date) | no |  | Last day (inclusive). Defaults to today. At most 186 days. |
 | `driver_id` | string (uuid) | no |  | Only this driver, from list_fleet_members. |
-| `limit` | integer | no | `50` | Most drivers returned, highest revenue first (1-200). |
+| `limit` | integer | no | `50` | Most drivers returned, alphabetically by name (1-200). |
 
 Example:
 
@@ -160,7 +160,7 @@ Example:
 
 **Get AI phone booking agent settings** · personas: `fleet_admin, fleet_owner` · read-only · returns `VoiceAgentSettings`
 
-Read the fleet's AI phone booking agent (voice agent) settings: the custom instructions it follows on calls and whether a phone number is attached. Owners and admins of an operational fleet. No call transcripts. Change the instructions with update_voice_agent_settings; phone numbers are bought and released in the web console.
+Read the fleet's AI phone booking agent (voice agent) settings: the custom instructions it follows on calls and whether a phone number is attached. The agent only answers calls to the fleet's own number and places no calls; it opens every call by saying it is an AI assistant, and custom instructions cannot turn that off. Owners and admins of an operational fleet. No call transcripts. Change the instructions with update_voice_agent_settings; phone numbers are bought and released in the web console.
 
 | Argument | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -175,14 +175,14 @@ Example:
 
 **Update AI phone booking agent instructions** · personas: `fleet_admin, fleet_owner` · writes (preview with `dry_run: true`, then confirm `proposal_id`) · returns `VoiceAgentSettingsWrite`
 
-Replace the custom instructions the fleet's AI phone booking agent follows on every call (greeting, services, prices to quote, policies). Callers hear the result, so show the human the complete text before confirming. Owners and admins of an operational fleet. Preview with dry_run: true, then confirm with the saved proposal_id and identical arguments. Null restores the default behavior.
+Replace the custom instructions the fleet's AI phone booking agent follows on every call (services, prices to quote, policies, greeting wording). The agent only answers calls to the fleet's own number and places no calls; it opens every call by saying it is an AI assistant, and custom instructions cannot turn that off. Callers hear the result, so show the human the complete text before confirming. Owners and admins of an operational fleet. Preview with dry_run: true, then confirm with the saved proposal_id and identical arguments. Null restores the default behavior.
 
 | Argument | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `fleet_id` | string (uuid) | no |  | Fleet id from whoami or list_fleets. Optional when the caller belongs to exactly one fleet. |
 | `dry_run` | boolean | no | `false` | When true, validate and authorize the request and return the would-be changes without writing anything. Always preview before confirming; calls without a saved preview write nothing. |
 | `proposal_id` | string (uuid) | no |  | Saved proposal to confirm. Repeat the original intended arguments unchanged after showing the human all changes. |
-| `custom_instructions` | string \| null | yes |  | Complete extra instructions for the AI phone booking agent (greeting, service details, policies), up to 4000 characters. Null or empty restores the default behavior. |
+| `custom_instructions` | string \| null | yes |  | Complete extra instructions for the AI phone booking agent (service details, policies, greeting wording), up to 4000 characters. The agent always opens by saying it is an AI assistant, whatever these say. Null or empty restores the default behavior. |
 
 Example:
 
